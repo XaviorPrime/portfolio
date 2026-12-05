@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Muhammad Azim | Software Engineering Portfolio</title>
+    <title>Muhammad Azim — Software Engineering Portfolio</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -11,12 +11,120 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/style.css" />
+    <link
+  rel="icon"
+  type="image/svg+xml"
+  href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111113'/%3E%3Ccircle cx='23' cy='9' r='3.5' fill='%232563eb'/%3E%3Ctext x='8' y='23' font-family='sans-serif' font-weight='700' font-size='17' fill='%23ffffff'%3EA%3C/text%3E%3C/svg%3E"
+/>
   </head>
   <body>
-    <!-- Top Gold Scroll Progress Line -->
+    <!-- Light-Mode Spatial 6-Page Zoom Intro -->
+    <div class="spatial-overlay" id="spatialOverlay" role="dialog" aria-modal="true" aria-label="Portfolio Pages Overview">
+      <div class="spatial-header">
+        <span>AZIM.DEV // 6-PAGE PORTFOLIO MAP</span>
+        <button class="skip-intro-btn" id="skipIntro" type="button">Skip (ESC)</button>
+      </div>
+
+      <div class="spatial-stage" id="spatialStage">
+        <div class="mini-page" id="introCardHome" data-href="index.html">
+          <div class="mini-page-top">
+            <span>01 / HOME</span>
+            <span>index.html</span>
+          </div>
+          <div class="mini-wireframe">
+            <div class="wf-bar accent"></div>
+            <div class="wf-bar title"></div>
+            <div class="wf-grid-2">
+              <div class="wf-block"></div>
+              <div class="wf-block"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mini-page" data-href="about.html">
+          <div class="mini-page-top">
+            <span>02 / ABOUT</span>
+            <span>about.html</span>
+          </div>
+          <div class="mini-wireframe">
+            <div class="wf-bar accent"></div>
+            <div class="wf-grid-2">
+              <div class="wf-block" style="height: 44px;"></div>
+              <div class="wf-block" style="height: 44px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mini-page" data-href="academics.html">
+          <div class="mini-page-top">
+            <span>03 / ACADEMICS</span>
+            <span>academics.html</span>
+          </div>
+          <div class="mini-wireframe">
+            <div class="wf-bar accent"></div>
+            <div class="wf-bar" style="width: 85%;"></div>
+            <div class="wf-bar" style="width: 70%;"></div>
+          </div>
+        </div>
+
+        <div class="mini-page" data-href="projects.html">
+          <div class="mini-page-top">
+            <span>04 / PROJECTS</span>
+            <span>projects.html</span>
+          </div>
+          <div class="mini-wireframe">
+            <div class="wf-bar accent"></div>
+            <div class="wf-grid-2">
+              <div class="wf-block" style="height: 36px;"></div>
+              <div class="wf-block" style="height: 36px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mini-page" data-href="project-ecotech.html">
+          <div class="mini-page-top">
+            <span>05 / ECOTECH</span>
+            <span>project-ecotech.html</span>
+          </div>
+          <div class="mini-wireframe">
+            <div class="wf-bar accent"></div>
+            <div class="wf-bar title"></div>
+            <div class="wf-block" style="height: 28px;"></div>
+          </div>
+        </div>
+
+        <div class="mini-page" data-href="contact.html">
+          <div class="mini-page-top">
+            <span>06 / CONTACT</span>
+            <span>contact.html</span>
+          </div>
+          <div class="mini-wireframe">
+            <div class="wf-bar accent"></div>
+            <div class="wf-bar" style="width: 65%;"></div>
+            <div class="wf-block" style="height: 30px;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Carbon Pointer Cursor -->
+      <div class="ghost-cursor" id="ghostCursor" aria-hidden="true">
+        <div class="cursor-ripple"></div>
+        <svg viewBox="0 0 24 24" fill="none">
+          <path
+            d="M4 2L20 11.5L12.5 13.8L9.2 21L4 2Z"
+            fill="#111113"
+            stroke="#FFFFFF"
+            stroke-width="1.6"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </div>
+    </div>
+
+    <!-- Scroll Progress Bar -->
     <div class="scroll-progress" id="scrollProgress"></div>
 
-    <!-- Sleek Adaptive Navbar -->
+    <!-- Glass Top Navigation -->
     <header class="navbar">
       <div class="container nav-inner">
         <a href="index.html" class="brand">
@@ -33,207 +141,161 @@
           <a href="contact.html">Contact</a>
         </nav>
 
-        <button class="cmd-trigger" id="openCmd" type="button">
-          <span>Quick Jump</span>
+        <button class="cmd-trigger" id="openOverview" type="button">
+          <span>All Pages</span>
           <span>Ctrl K</span>
         </button>
       </div>
     </header>
 
     <main>
-      <!-- Hero Section -->
+      <!-- Clean Editorial Hero -->
       <section class="hero">
-        <div class="container hero-grid">
+        <div class="container hero-layout">
           <div data-reveal>
-            <div class="kicker">Software Engineering · UTeM</div>
+            <div class="status-pill">
+              <span class="pulse-green"></span>
+              <span>Software Engineering · UTeM</span>
+            </div>
+
             <h1 class="hero-title">
-              Muhammad Azim.<br />
-              <span>Software &amp; Systems</span> Developer.
+              Hi, I’m <span>Muhammad Azim</span>.<br />
+              I build practical software &amp; learn by doing.
             </h1>
-            <p class="hero-desc">
-              B.Comp.Sc. Software Engineering student at Universiti Teknikal Malaysia Melaka with a Diploma in IT from POLIMAS. Focused on full-stack web apps, relational databases, and practical C++ systems.
+
+            <p class="hero-lead">
+              A Software Engineering undergraduate at Universiti Teknikal Malaysia Melaka (FTMK) with a Diploma in IT from POLIMAS—combining clean backend development with competitive athletic discipline.
             </p>
+
             <div class="btn-row">
-              <a href="projects.html" class="btn btn-gold">View Projects</a>
-              <a href="academics.html" class="btn btn-ghost">Academic History</a>
+              <a href="projects.html" class="btn btn-primary">Explore My Work</a>
+              <a href="about.html" class="btn btn-secondary">About &amp; Qualities</a>
             </div>
           </div>
 
-          <!-- Sleek Glass Spec Container -->
-          <aside class="sleek-card" data-reveal data-delay="1">
-            <div class="spec-header">
-              <span>DEVELOPER PROFILE</span>
-              <span style="color: var(--gold);">2026</span>
-            </div>
-
-            <div class="spec-item">
-              <span class="spec-label">UNIVERSITY</span>
-              <span class="spec-value">UTeM (FTMK)</span>
-            </div>
-            <div class="spec-item">
-              <span class="spec-label">PREVIOUS</span>
-              <span class="spec-value">POLIMAS · Dip. IT</span>
-            </div>
-            <div class="spec-item">
-              <span class="spec-label">INTERNSHIP</span>
-              <span class="spec-value">Malaysian NPK Fertilizer</span>
-            </div>
-            <div class="spec-item">
-              <span class="spec-label">CORE STACK</span>
-              <span class="spec-value">Python, Flask, MySQL, C++</span>
-            </div>
-            <div class="spec-item">
-              <span class="spec-label">LOCATION</span>
-              <span class="spec-value">Melaka / Kedah</span>
-            </div>
-          </aside>
-        </div>
-      </section>
-
-      <!-- Selected Work Section -->
-      <section class="section">
-        <div class="container">
-          <div class="section-top" data-reveal>
-            <div>
-              <div class="kicker" style="margin-bottom: 8px;">Selected Work</div>
-              <h2 class="section-title">Featured Engineering Builds</h2>
-            </div>
-            <a href="projects.html" class="btn btn-ghost">All Projects →</a>
-          </div>
-
-          <div class="work-stack">
-            <!-- Project 1 -->
-            <article class="sleek-card work-card" data-reveal>
-              <div>
-                <div class="work-meta">01 · PYTHON FLASK &amp; MYSQL</div>
-                <h3>EcoTech Asset Lifecycle &amp; Depreciation System</h3>
-                <p>
-                  Developed the asset evaluation module for UTeM Workshop II—tracking hardware depreciation curves, flagging repair-or-replace thresholds, and logging reusable parts.
-                </p>
-                <div class="tag-row">
-                  <span class="tag">Python Flask</span>
-                  <span class="tag">MySQL</span>
-                  <span class="tag">Jinja2</span>
-                  <a href="project-ecotech.html" class="tag" style="border-color: var(--gold-border); color: var(--gold-soft);">
-                    Read Case Study →
-                  </a>
-                </div>
+          <!-- Framed Portrait Slot (Auto-displays your photo once added to assets/img/profile.jpg) -->
+          <div class="portrait-frame" data-reveal data-delay="1">
+            <div class="portrait-box">
+              <img
+                src="assets/img/profile.jpg"
+                alt="Muhammad Azim bin Ismail"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="photo-placeholder" style="display: none;">
+                <div class="monogram">MA</div>
+                <strong style="font-size: 0.9rem;">Muhammad Azim</strong>
+                <span class="photo-hint">Drop photo at assets/img/profile.jpg</span>
               </div>
-
-              <div class="mini-window">
-                <div class="mini-row">
-                  <span style="color: var(--text-primary);">ECO-LAP-001</span>
-                  <span class="badge-gold">REPAIRABLE</span>
-                </div>
-                <div class="mini-row">
-                  <span style="color: var(--text-primary);">ECO-LAP-002</span>
-                  <span class="badge-gold">DEPRECIATING</span>
-                </div>
-                <div class="mini-row">
-                  <span style="color: var(--text-primary);">ECO-SRV-004</span>
-                  <span class="badge-gold">SALVAGE</span>
-                </div>
-              </div>
-            </article>
-
-            <!-- Project 2 -->
-            <article class="sleek-card work-card" data-reveal data-delay="1">
-              <div>
-                <div class="work-meta">02 · C++ &amp; RELATIONAL SQL</div>
-                <h3>UATS Portfolio &amp; Asset Management System</h3>
-                <p>
-                  Built a database-backed C++ application featuring asset registration, transaction tracking, and automated report generation.
-                </p>
-                <div class="tag-row">
-                  <span class="tag">C++</span>
-                  <span class="tag">MySQL</span>
-                  <span class="tag">CRUD Architecture</span>
-                </div>
-              </div>
-
-              <div class="mini-window">
-                <div class="mini-row">
-                  <span>Modules</span>
-                  <span style="color: var(--text-primary);">4 Active</span>
-                </div>
-                <div class="mini-row">
-                  <span>Persistence</span>
-                  <span style="color: var(--text-primary);">MySQL Connector</span>
-                </div>
-                <div class="mini-row">
-                  <span>Output</span>
-                  <span style="color: var(--gold-soft);">Audit Reports</span>
-                </div>
-              </div>
-            </article>
+            </div>
+            <div class="portrait-caption">
+              <span>Melaka / Kedah, MY</span>
+              <span>B.Comp.Sc. (SE)</span>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- Core Strengths Section -->
-      <section class="section">
+      <!-- 3 Clean Gateway Cards (No Clutter, No Repetition) -->
+      <section class="gateway-section">
         <div class="container">
-          <div class="section-top" data-reveal>
-            <div>
-              <div class="kicker" style="margin-bottom: 8px;">Capabilities</div>
-              <h2 class="section-title">How I Approach Systems</h2>
-            </div>
-          </div>
+          <div class="section-label" data-reveal>Explore Portfolio</div>
 
-          <div class="grid-3">
-            <div class="sleek-card" data-reveal data-delay="1">
-              <div class="cap-num">01</div>
-              <h3 class="cap-title">Backend &amp; Data Logic</h3>
-              <p class="cap-desc">
-                Structuring normalized MySQL schemas and clean server-side routes in Python Flask that handle edge cases reliably.
-              </p>
-            </div>
+          <div class="gateway-grid">
+            <!-- Card 1: Projects -->
+            <a href="projects.html" class="gateway-card" data-reveal data-delay="1">
+              <div>
+                <div class="card-kicker">01 / WORK PRODUCED</div>
+                <h2>Software &amp; Systems</h2>
+                <p>
+                  Web applications, relational databases, and C++ tools built across university workshops and coursework.
+                </p>
 
-            <div class="sleek-card" data-reveal data-delay="2">
-              <div class="cap-num">02</div>
-              <h3 class="cap-title">Hardware-Level Awareness</h3>
-              <p class="cap-desc">
-                Hands-on experience with laptop diagnostics, thermal optimization, and component-level repairs informs how I write efficient software.
-              </p>
-            </div>
+                <div class="card-visual">
+                  <div class="visual-row">
+                    <span>EcoTech Lifecycle</span>
+                    <span class="pill-blue">Flask · MySQL</span>
+                  </div>
+                  <div class="visual-row">
+                    <span>AI Squat Evaluator</span>
+                    <span class="pill-blue">Pose AI</span>
+                  </div>
+                  <div class="visual-row">
+                    <span>UATS Asset Tracker</span>
+                    <span class="pill-blue">C++ · SQL</span>
+                  </div>
+                </div>
+              </div>
 
-            <div class="sleek-card" data-reveal data-delay="3">
-              <div class="cap-num">03</div>
-              <h3 class="cap-title">Calm Under Pressure</h3>
-              <p class="cap-desc">
-                Competing at national-level Youth armwrestling (bronze medalist) taught disciplined progression and composure during tight deadlines.
-              </p>
-            </div>
+              <span class="card-link">View all 4 projects →</span>
+            </a>
+
+            <!-- Card 2: Academics -->
+            <a href="academics.html" class="gateway-card" data-reveal data-delay="2">
+              <div>
+                <div class="card-kicker">02 / ACADEMIC PATH</div>
+                <h2>From SPM to UTeM</h2>
+                <p>
+                  My educational progression through POLIMAS, industry internship in Kedah, and Software Engineering at UTeM.
+                </p>
+
+                <div class="card-visual">
+                  <div class="visual-row">
+                    <span>UTeM · B.Comp.Sc. (SE)</span>
+                    <span class="pill-blue">Current</span>
+                  </div>
+                  <div class="visual-row">
+                    <span>Malaysian NPK Fertilizer</span>
+                    <span>Intern</span>
+                  </div>
+                  <div class="visual-row">
+                    <span>POLIMAS · Dip. in IT</span>
+                    <span>Graduated</span>
+                  </div>
+                </div>
+              </div>
+
+              <span class="card-link">Read academic timeline →</span>
+            </a>
+
+            <!-- Card 3: Personal Qualities -->
+            <a href="about.html" class="gateway-card" data-reveal data-delay="3">
+              <div>
+                <div class="card-kicker">03 / PERSONAL QUALITIES</div>
+                <h2>Discipline Beyond Code</h2>
+                <p>
+                  Competing in national Youth armwrestling and hands-on hardware repair—and what those experiences taught me.
+                </p>
+
+                <div class="card-visual">
+                  <div class="visual-row">
+                    <span>MY Nationals (2025 &amp; 2026)</span>
+                    <span class="pill-blue">2nd &amp; 3rd</span>
+                  </div>
+                  <div class="visual-row">
+                    <span>Youth Open Tournament</span>
+                    <span class="pill-blue">Champion</span>
+                  </div>
+                  <div class="visual-row">
+                    <span>DIY Electronics &amp; PC</span>
+                    <span>Hands-on</span>
+                  </div>
+                </div>
+              </div>
+
+              <span class="card-link">See photos &amp; takeaways →</span>
+            </a>
           </div>
         </div>
       </section>
     </main>
 
-    <!-- Footer -->
+    <!-- Minimalist Footer -->
     <footer>
       <div class="container footer-inner">
-        <span>© 2026 Muhammad Azim bin Ismail</span>
-        <span style="font-family: var(--font-mono); color: var(--gold);">Press Ctrl + K to navigate</span>
+        <span>© 2026 Muhammad Azim bin Ismail · UTeM Software Engineering</span>
+        <button class="replay-link" id="replayIntroBtn" type="button">Replay 6-Page Intro</button>
       </div>
     </footer>
-
-    <!-- Command Palette Modal -->
-    <div class="modal-backdrop" id="cmdModal" role="dialog" aria-modal="true" aria-label="Quick Navigation">
-      <div class="cmd-modal">
-        <div class="cmd-header">
-          <span>QUICK NAVIGATION</span>
-          <span>ESC</span>
-        </div>
-        <div class="cmd-list">
-          <a href="index.html">Home / Overview <span>index.html</span></a>
-          <a href="about.html">About &amp; Personal Qualities <span>about.html</span></a>
-          <a href="academics.html">Academic History &amp; Internship <span>academics.html</span></a>
-          <a href="projects.html">All Projects &amp; Works <span>projects.html</span></a>
-          <a href="project-ecotech.html">Case Study: EcoTech System <span>project-ecotech.html</span></a>
-          <a href="contact.html">Contact &amp; Resume <span>contact.html</span></a>
-        </div>
-      </div>
-    </div>
 
     <script src="js/main.js"></script>
   </body>

@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About &amp; Personal Qualities — Muhammad Azim</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+  rel="icon"
+  type="image/svg+xml"
+  href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111113'/%3E%3Ccircle cx='23' cy='9' r='3.5' fill='%232563eb'/%3E%3Ctext x='8' y='23' font-family='sans-serif' font-weight='700' font-size='17' fill='%23ffffff'%3EA%3C/text%3E%3C/svg%3E"
+/>
+  </head>
+  <body>
+    <!-- Shared Spatial 6-Page Switcher (Opens via Navbar or Ctrl+K) -->
+    <div class="spatial-overlay is-hidden" id="spatialOverlay" role="dialog" aria-modal="true" aria-label="Portfolio Pages Overview">
+      <div class="spatial-header">
+        <span>AZIM.DEV // 6-PAGE PORTFOLIO MAP</span>
+        <button class="skip-intro-btn" id="skipIntro" type="button">Close (ESC)</button>
+      </div>
+      <div class="spatial-stage" id="spatialStage">
+        <div class="mini-page" data-href="index.html">
+          <div class="mini-page-top"><span>01 / HOME</span><span>index.html</span></div>
+          <div class="mini-wireframe"><div class="wf-bar accent"></div><div class="wf-bar title"></div><div class="wf-grid-2"><div class="wf-block"></div><div class="wf-block"></div></div></div>
+        </div>
+        <div class="mini-page is-targeted" data-href="about.html">
+          <div class="mini-page-top"><span>02 / ABOUT</span><span>about.html</span></div>
+          <div class="mini-wireframe"><div class="wf-bar accent"></div><div class="wf-grid-2"><div class="wf-block" style="height:44px;"></div><div class="wf-block" style="height:44px;"></div></div></div>
+        </div>
+        <div class="mini-page" data-href="academics.html">
+          <div class="mini-page-top"><span>03 / ACADEMICS</span><span>academics.html</span></div>
+          <div class="mini-wireframe"><div class="wf-bar accent"></div><div class="wf-bar" style="width:85%;"></div><div class="wf-bar" style="width:70%;"></div></div>
+        </div>
+        <div class="mini-page" data-href="projects.html">
+          <div class="mini-page-top"><span>04 / PROJECTS</span><span>projects.html</span></div>
+          <div class="mini-wireframe"><div class="wf-bar accent"></div><div class="wf-grid-2"><div class="wf-block" style="height:36px;"></div><div class="wf-block" style="height:36px;"></div></div></div>
+        </div>
+        <div class="mini-page" data-href="project-ecotech.html">
+          <div class="mini-page-top"><span>05 / ECOTECH</span><span>project-ecotech.html</span></div>
+          <div class="mini-wireframe"><div class="wf-bar accent"></div><div class="wf-bar title"></div><div class="wf-block" style="height:28px;"></div></div>
+        </div>
+        <div class="mini-page" data-href="contact.html">
+          <div class="mini-page-top"><span>06 / CONTACT</span><span>contact.html</span></div>
+          <div class="mini-wireframe"><div class="wf-bar accent"></div><div class="wf-bar" style="width:65%;"></div><div class="wf-block" style="height:30px;"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll Progress Line -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Persistent Glass Navbar -->
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a href="index.html" class="brand">
+          <span class="brand-dot"></span>
+          <span>azim.dev</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="academics.html">Academics</a>
+          <a href="projects.html">Projects</a>
+          <a href="project-ecotech.html">Case Study</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+
+        <button class="cmd-trigger" id="openOverview" type="button">
+          <span>All Pages</span>
+          <span>Ctrl K</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- Page Hero -->
+      <section class="page-hero">
+        <div class="container" data-reveal>
+          <div class="breadcrumb">
+            <a href="index.html">Home</a>
+            <span>/</span>
+            <span style="color: var(--text-primary);">About &amp; Qualities</span>
+          </div>
+          <h1 class="page-title">
+            Discipline on the table, <span>precision</span> in the code.
+          </h1>
+          <p class="page-lead">
+            Outside of Software Engineering lectures at UTeM, I compete in national-level armwrestling and spend my spare time repairing laptops and electronics. Both habits shaped how I train, troubleshoot, and work under pressure.
+          </p>
+        </div>
+      </section>
+
+      <!-- Section 1: Armwrestling Medal Gallery (3D Tilt + Interactive Lightbox) -->
+      <section class="section-block">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <div>
+              <div class="section-label" style="margin-bottom: 6px;">Competitive Milestones</div>
+              <h2>Armwrestling Achievements</h2>
+            </div>
+            <span class="section-hint">Hover to tilt · Click any card to read reflection</span>
+          </div>
+
+          <div class="medal-grid">
+            <!-- Card 1: Youth Champion -->
+            <article
+              class="photo-card"
+              data-reveal
+              data-delay="1"
+              data-tilt
+              data-lightbox
+              data-img="assets/img/arm-champion.jpg"
+              data-badge="1ST PLACE · YOUTH CHAMPION"
+              data-title="Youth Category Champion — Local Open Tournament"
+              data-lesson="Winning first place in the Youth category was a huge milestone for me. It came down to steady training, paying attention to small details in my form, and staying calm match by match—habits that carry straight into how I tackle long-term projects."
+            >
+              <div class="tilt-glare"></div>
+              <div class="photo-frame">
+                <img
+                  src="assets/img/arm-champion.jpg"
+                  alt="Youth Category Champion Medal"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div class="photo-fallback" style="display: none;">
+                  <div class="medal-icon medal-gold">1st</div>
+                  <strong style="font-size: 0.88rem;">Youth Champion Photo</strong>
+                  <span class="photo-hint">assets/img/arm-champion.jpg</span>
+                </div>
+              </div>
+              <div class="photo-meta">
+                <div class="badge-row">
+                  <span class="rank-pill medal-gold">Champion</span>
+                  <span class="year-tag">Youth Open</span>
+                </div>
+                <h3>Youth Category Champion</h3>
+                <p>Took 1st place in the Youth division after months of consistent training and competition prep.</p>
+                <span class="expand-cue">Read takeaway ↗</span>
+              </div>
+            </article>
+
+            <!-- Card 2: 2nd Place Nationals -->
+            <article
+              class="photo-card"
+              data-reveal
+              data-delay="2"
+              data-tilt
+              data-lightbox
+              data-img="assets/img/arm-nationals-2nd.jpg"
+              data-badge="2ND PLACE · SILVER MEDALIST"
+              data-title="Malaysia Armwrestling Nationals — Youth Category (2025)"
+              data-lesson="Stepping onto the national stage for the first time taught me composure under pressure. Against experienced opponents, panicking loses the match in two seconds—staying analytical, reading your opponent's setup, and executing cleanly makes all the difference."
+            >
+              <div class="tilt-glare"></div>
+              <div class="photo-frame">
+                <img
+                  src="assets/img/arm-nationals-2nd.jpg"
+                  alt="2nd Place Malaysia Armwrestling Nationals"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div class="photo-fallback" style="display: none;">
+                  <div class="medal-icon medal-silver">2nd</div>
+                  <strong style="font-size: 0.88rem;">Nationals Silver Photo</strong>
+                  <span class="photo-hint">assets/img/arm-nationals-2nd.jpg</span>
+                </div>
+              </div>
+              <div class="photo-meta">
+                <div class="badge-row">
+                  <span class="rank-pill medal-silver">2nd Place</span>
+                  <span class="year-tag">Nationals · 2025</span>
+                </div>
+                <h3>Malaysia Nationals Silver</h3>
+                <p>Represented Perlis to finish runner-up nationally in the Youth division against Malaysia’s top competitors.</p>
+                <span class="expand-cue">Read takeaway ↗</span>
+              </div>
+            </article>
+
+            <!-- Card 3: 3rd Place Nationals -->
+            <article
+              class="photo-card"
+              data-reveal
+              data-delay="3"
+              data-tilt
+              data-lightbox
+              data-img="assets/img/arm-nationals-3rd.jpg"
+              data-badge="3RD PLACE · BRONZE MEDALIST"
+              data-title="Malaysia Armwrestling Nationals — Right-Hand Youth (2026)"
+              data-lesson="Defending a podium spot in back-to-back national tournaments while balancing a full Software Engineering semester at UTeM forced strict time management. Scheduling training alongside coursework taught me how to deliver reliably without burning out."
+            >
+              <div class="tilt-glare"></div>
+              <div class="photo-frame">
+                <img
+                  src="assets/img/arm-nationals-3rd.jpg"
+                  alt="3rd Place Malaysia Armwrestling Nationals 2026"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div class="photo-fallback" style="display: none;">
+                  <div class="medal-icon medal-bronze">3rd</div>
+                  <strong style="font-size: 0.88rem;">Nationals Bronze Photo</strong>
+                  <span class="photo-hint">assets/img/arm-nationals-3rd.jpg</span>
+                </div>
+              </div>
+              <div class="photo-meta">
+                <div class="badge-row">
+                  <span class="rank-pill medal-bronze">3rd Place</span>
+                  <span class="year-tag">Nationals · 2026</span>
+                </div>
+                <h3>Malaysia Nationals Bronze</h3>
+                <p>Represented Penang to secure a back-to-back national podium finish in Right-Hand Youth while studying at UTeM.</p>
+                <span class="expand-cue">Read takeaway ↗</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Interactive Sliding-Pill Personal Qualities -->
+      <section class="section-block">
+        <div class="container">
+          <div class="section-head" data-reveal>
+            <div>
+              <div class="section-label" style="margin-bottom: 6px;">Personal Qualities</div>
+              <h2>What These Experiences Taught Me</h2>
+            </div>
+          </div>
+
+          <div class="qualities-shell" data-tabs data-reveal>
+            <div class="tabs-track" role="tablist" aria-label="Personal Qualities">
+              <div class="tab-indicator" aria-hidden="true"></div>
+              <button class="tab-btn active" role="tab" data-tab="tab-discipline" type="button">
+                01. Structured Discipline
+              </button>
+              <button class="tab-btn" role="tab" data-tab="tab-troubleshoot" type="button">
+                02. Root-Cause Thinking
+              </button>
+              <button class="tab-btn" role="tab" data-tab="tab-teamwork" type="button">
+                03. Calm Collaboration
+              </button>
+            </div>
+
+            <!-- Panel 1 -->
+            <div class="tab-panel active" id="tab-discipline">
+              <div>
+                <h3 style="font-size: 1.3rem; margin-bottom: 10px;">Consistency beats last-minute sprints.</h3>
+                <p style="color: var(--text-secondary);">
+                  Balancing regular strength training and competition prep alongside university deadlines taught me to break big goals into steady weekly progress—whether I’m getting ready for a national event or shipping a software project on time.
+                </p>
+              </div>
+              <div class="lesson-box">
+                <div class="lesson-label">Applied in Software Engineering</div>
+                <p>
+                  Commit early, test incrementally, and never leave database integration or UI polish to the night before submission.
+                </p>
+              </div>
+            </div>
+
+            <!-- Panel 2 -->
+            <div class="tab-panel" id="tab-troubleshoot">
+              <div>
+                <h3 style="font-size: 1.3rem; margin-bottom: 10px;">Never guess when you can isolate the fault.</h3>
+                <p style="color: var(--text-secondary);">
+                  Diagnosing dead laptop displays, replacing thermal interfaces, and soldering micro-switches onto circuit boards requires patience and systematic verification. One wrong assumption breaks hardware; tracing the exact cause fixes it permanently.
+                </p>
+              </div>
+              <div class="lesson-box">
+                <div class="lesson-label">Applied in Software Engineering</div>
+                <p>
+                  Read stack traces carefully, inspect SQL queries directly, and validate inputs before patching symptoms.
+                </p>
+              </div>
+            </div>
+
+            <!-- Panel 3 -->
+            <div class="tab-panel" id="tab-teamwork">
+              <div>
+                <h3 style="font-size: 1.3rem; margin-bottom: 10px;">Clear ownership keeps group projects moving.</h3>
+                <p style="color: var(--text-secondary);">
+                  Across multi-module projects like EcoTech and my industrial training in Kedah, I learned that great teammates communicate blockers early, document their schemas clearly, and stay composed when requirements shift mid-sprint.
+                </p>
+              </div>
+              <div class="lesson-box">
+                <div class="lesson-label">Applied in Software Engineering</div>
+                <p>
+                  Write clean Git commits and modular code so teammates can integrate without friction.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Beyond Code (Hardware & Craft) -->
+      <section class="section-block" style="padding-bottom: 24px;">
+        <div class="container">
+          <div class="craft-grid craft-stack">
+  <!-- Card 1: Full-Width DIY Hardware Feature + 3-Photo Interactive Mosaic -->
+  <article class="craft-card diy-feature-card" data-reveal data-delay="1">
+    <div class="diy-copy">
+      <div class="card-kicker">HANDS-ON HARDWARE</div>
+      <h3>DIY Electronics &amp; System Repair</h3>
+      <p>
+        I enjoy taking things apart to understand how they work—from upgrading laptop 144Hz displays and applying phase-change thermal pads to soldering replacement switches into wireless mice and building custom mechanical keyboards.
+      </p>
+      <div class="mini-chips">
+        <span class="mini-chip">Laptop Diagnostics</span>
+        <span class="mini-chip">Micro-Soldering</span>
+        <span class="mini-chip">Thermal Tuning</span>
+        <span class="mini-chip">Custom Keyboards</span>
+      </div>
+      <span class="diy-hint">Click any build photo to inspect ↗</span>
+    </div>
+
+    <!-- 3-Photo Bento Mosaic (Clicks open your existing lightbox automatically) -->
+    <div class="diy-gallery">
+      <button
+        class="diy-tile diy-tile-wide"
+        type="button"
+        data-lightbox
+        data-img="assets/img/diy-1.jpg"
+        data-badge="Hardware Repair"
+        data-title="Laptop Display &amp; Thermal Overhaul"
+        data-lesson="Upgraded the display panel to 144Hz and repasted the CPU and GPU with phase-change thermal pads—teaching me careful teardown habits and systematic troubleshooting."
+      >
+        <img
+          src="assets/img/diy-1.jpg"
+          alt="Laptop display upgrade and thermal repaste"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        />
+        <span class="diy-fallback" style="display: none;">assets/img/diy-1.jpg</span>
+        <span class="diy-tag">Laptop Repair</span>
+      </button>
+
+      <button
+        class="diy-tile"
+        type="button"
+        data-lightbox
+        data-img="assets/img/diy-2.jpg"
+        data-badge="Micro-Soldering"
+        data-title="Wireless Mouse Switch Replacement"
+        data-lesson="Desoldered worn micro-switches on a wireless mouse and soldered in fresh switches—fixing hardware instead of throwing it away."
+      >
+        <img
+          src="assets/img/diy-2.jpg"
+          alt="Soldering replacement switches on a wireless mouse PCB"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        />
+        <span class="diy-fallback" style="display: none;">assets/img/diy-2.jpg</span>
+        <span class="diy-tag">Micro-Soldering</span>
+      </button>
+
+      <button
+        class="diy-tile"
+        type="button"
+        data-lightbox
+        data-img="assets/img/diy-3.jpg"
+        data-badge="Custom Build"
+        data-title="Custom Mechanical Keyboard Build"
+        data-lesson="Assembled and tuned a 65% mechanical keyboard from barebones kit to switches and keycaps—combining tactile ergonomics with attention to detail."
+      >
+        <img
+          src="assets/img/diy-3.jpg"
+          alt="Custom 65 percent mechanical keyboard build"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+        />
+        <span class="diy-fallback" style="display: none;">assets/img/diy-3.jpg</span>
+        <span class="diy-tag">Custom Keyboard</span>
+      </button>
+    </div>
+  </article>
+
+  <!-- Card 2: Sleek Full-Width Grounded Roots Editorial Strip -->
+  <article class="craft-card roots-strip-card" data-reveal data-delay="2">
+    <div>
+      <div class="card-kicker">PERSONAL BACKGROUND</div>
+      <h3>Grounded Roots &amp; Work Ethic</h3>
+      <p>
+        Originally from Kedah and currently based in Melaka for my degree at UTeM. Helping run my family’s street-side stall back home taught me practical customer communication, operational pace, and respect for hard work.
+      </p>
+    </div>
+
+    <div class="roots-meta-box">
+      <div class="roots-meta-row">
+        <span>Hometown</span>
+        <strong>Kedah, Malaysia</strong>
+      </div>
+      <div class="roots-meta-row">
+        <span>University Base</span>
+        <strong>Melaka · UTeM</strong>
+      </div>
+      <div class="roots-meta-row">
+        <span>Languages</span>
+        <strong>Bahasa Melayu &amp; English</strong>
+      </div>
+    </div>
+  </article>
+</div>
+
+            <div class="craft-card" data-reveal data-delay="2">
+              <div class="card-kicker">PERSONAL BACKGROUND</div>
+              <h3 style="font-size: 1.2rem; margin-bottom: 8px;">Grounded Roots &amp; Work Ethic</h3>
+              <p style="font-size: 0.92rem; color: var(--text-secondary);">
+                Originally from Kedah and currently based in Melaka for my degree at UTeM. Helping run my family’s street-side stall back home taught me practical customer communication, operational pace, and respect for hard work.
+              </p>
+              <div class="mini-chips">
+                <span class="mini-chip">Kedah → Melaka</span>
+                <span class="mini-chip">Bahasa Melayu &amp; English</span>
+                <span class="mini-chip">Practical Problem Solver</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Infinite Smooth Tech & Craft Marquee -->
+      <div class="marquee-wrap" aria-label="Skills and Tools">
+        <div class="marquee-track">
+          <span class="marquee-pill"><strong>/</strong>Python &amp; Flask</span>
+          <span class="marquee-pill"><strong>/</strong>MySQL &amp; Relational Design</span>
+          <span class="marquee-pill"><strong>/</strong>C++ &amp; Algorithms</span>
+          <span class="marquee-pill"><strong>/</strong>HTML5 · CSS3 · Vanilla JS</span>
+          <span class="marquee-pill"><strong>/</strong>Git &amp; GitHub</span>
+          <span class="marquee-pill"><strong>/</strong>HCI Prototyping</span>
+          <span class="marquee-pill"><strong>/</strong>Hardware Diagnostics</span>
+          <span class="marquee-pill"><strong>/</strong>Teachable Machine AI</span>
+          <!-- Duplicated once for seamless infinite loop -->
+          <span class="marquee-pill"><strong>/</strong>Python &amp; Flask</span>
+          <span class="marquee-pill"><strong>/</strong>MySQL &amp; Relational Design</span>
+          <span class="marquee-pill"><strong>/</strong>C++ &amp; Algorithms</span>
+          <span class="marquee-pill"><strong>/</strong>HTML5 · CSS3 · Vanilla JS</span>
+          <span class="marquee-pill"><strong>/</strong>Git &amp; GitHub</span>
+          <span class="marquee-pill"><strong>/</strong>HCI Prototyping</span>
+          <span class="marquee-pill"><strong>/</strong>Hardware Diagnostics</span>
+          <span class="marquee-pill"><strong>/</strong>Teachable Machine AI</span>
+        </div>
+      </div>
+    </main>
+
+    <!-- Glassmorphic Photo Lightbox Modal -->
+    <div class="lightbox-backdrop" id="photoLightbox" role="dialog" aria-modal="true" aria-label="Achievement Reflection">
+      <div class="lightbox-dialog">
+        <div class="lightbox-media">
+          <button class="lightbox-close" id="lbClose" type="button">Close (ESC)</button>
+          <img id="lbImage" src="" alt="" />
+          <div class="photo-fallback" id="lbFallback" style="display: none; min-height: 240px; width: 100%;">
+            <strong style="font-size: 0.95rem;">Photo ready to display</strong>
+            <span class="photo-hint"></span>
+          </div>
+        </div>
+        <div class="lightbox-body">
+          <div class="card-kicker" id="lbBadge" style="margin-bottom: 4px;"></div>
+          <h3 id="lbTitle"></h3>
+          <p id="lbLesson"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container footer-inner">
+        <span>© 2026 Muhammad Azim bin Ismail · UTeM Software Engineering</span>
+        <a href="academics.html" class="replay-link">Next Page: Academic History →</a>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+  </body>
+</html>

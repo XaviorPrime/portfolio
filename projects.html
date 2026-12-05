@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Work &amp; Projects — Muhammad Azim</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/projects.css" />
+    <link
+  rel="icon"
+  type="image/svg+xml"
+  href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111113'/%3E%3Ccircle cx='23' cy='9' r='3.5' fill='%232563eb'/%3E%3Ctext x='8' y='23' font-family='sans-serif' font-weight='700' font-size='17' fill='%23ffffff'%3EA%3C/text%3E%3C/svg%3E"
+/>
+  </head>
+  <body>
+    <!-- Shared Spatial 6-Page Switcher -->
+    <div class="spatial-overlay is-hidden" id="spatialOverlay" role="dialog" aria-modal="true" aria-label="Portfolio Pages Overview">
+      <div class="spatial-header">
+        <span>AZIM.DEV // 6-PAGE PORTFOLIO MAP</span>
+        <button class="skip-intro-btn" id="skipIntro" type="button">Close (ESC)</button>
+      </div>
+      <div class="spatial-stage" id="spatialStage">
+        <div class="mini-page" data-href="index.html">
+          <div class="mini-page-top"><span>01 / HOME</span><span>index.html</span></div>
+          <div class="mini-wireframe"><div class="wf-bar accent"></div><div class="wf-bar title"></div><div class="wf-grid-2"><div class="wf-block"></div><div class="wf-block"></div></div></div>
+        </div>
+        <div class="mini-page" data-href="about.html">
+          <div class="mini-page-top"><span>02 / ABOUT</span><span>about.html</span></div>
+          <div class="mini-wireframe"><div class="wf-bar accent"></div><div class="wf-grid-2"><div class="wf-block" style="height:44px;"></div><div class="wf-block" style="height:44px;"></div></div></div>
+        </div>
+        <div class="mini-page" data-href="academics.html">
+          <div class="mini-page-top"><span>03 / ACADEMICS</span><span>academics.html</span></div>
+          <div class="mini-wireframe"><div class="wf-bar accent"></div><div class="wf-bar" style="width:85%;"></div><div class="wf-bar" style="width:70%;"></div></div>
+        </div>
+        <div class="mini-page is-targeted" data-href="projects.html">
+          <div class="mini-page-top"><span>04 / PROJECTS</span><span>projects.html</span></div>
+          <div class="mini-wireframe"><div class="wf-bar accent"></div><div class="wf-grid-2"><div class="wf-block" style="height:36px;"></div><div class="wf-block" style="height:36px;"></div></div></div>
+        </div>
+        <div class="mini-page" data-href="project-ecotech.html">
+          <div class="mini-page-top"><span>05 / ECOTECH</span><span>project-ecotech.html</span></div>
+          <div class="mini-wireframe"><div class="wf-bar accent"></div><div class="wf-bar title"></div><div class="wf-block" style="height:28px;"></div></div>
+        </div>
+        <div class="mini-page" data-href="contact.html">
+          <div class="mini-page-top"><span>06 / CONTACT</span><span>contact.html</span></div>
+          <div class="mini-wireframe"><div class="wf-bar accent"></div><div class="wf-bar" style="width:65%;"></div><div class="wf-block" style="height:30px;"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll Progress Bar -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Persistent Glass Navbar -->
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a href="index.html" class="brand">
+          <span class="brand-dot"></span>
+          <span>azim.dev</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="academics.html">Academics</a>
+          <a href="projects.html">Projects</a>
+          <a href="project-ecotech.html">Case Study</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+
+        <button class="cmd-trigger" id="openOverview" type="button">
+          <span>All Pages</span>
+          <span>Ctrl K</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- Page Hero -->
+      <section class="page-hero">
+        <div class="container" data-reveal>
+          <div class="breadcrumb">
+            <a href="index.html">Home</a>
+            <span>/</span>
+            <span style="color: var(--text-primary);">Work &amp; Projects</span>
+          </div>
+          <h1 class="page-title">
+            Selected <span>software</span>, systems &amp; prototypes.
+          </h1>
+          <p class="page-lead">
+            A curated archive of applications, database systems, AI web apps, and network architectures built throughout my studies at UTeM and POLIMAS. Click any build to inspect its architecture.
+          </p>
+        </div>
+      </section>
+
+      <!-- Filter + View Switcher Bar -->
+      <section class="projects-section">
+        <div class="container">
+          <div class="controls-bar" data-reveal>
+            <div class="filter-group">
+              <div class="filter-track" id="filterTrack" role="tablist" aria-label="Filter projects">
+                <div class="filter-indicator" id="filterIndicator" aria-hidden="true"></div>
+                <button class="filter-btn active" data-filter="all" type="button">All (5)</button>
+                <button class="filter-btn" data-filter="web-ai" type="button">Web &amp; AI</button>
+                <button class="filter-btn" data-filter="cpp-sql" type="button">C++ &amp; SQL</button>
+              </div>
+              <span class="result-count" id="projectCount">Showing 5 of 5 builds</span>
+            </div>
+
+            <!-- View Mode Toggle -->
+            <div class="view-switcher" role="group" aria-label="Layout Mode">
+              <button class="view-btn active" id="viewGridBtn" type="button">Cards</button>
+              <button class="view-btn" id="viewListBtn" type="button">Index List</button>
+            </div>
+          </div>
+
+          <!-- Projects Container -->
+          <div class="projects-grid" id="projectsContainer">
+            <!-- Project 1: EcoTech (Featured Full-Width Flagship) -->
+            <article class="project-card featured" data-cat="web-ai" data-project="ecotech" data-reveal>
+              <div>
+                <div class="proj-top-row">
+                  <span class="proj-cat">FLAGSHIP · WEB &amp; DATABASE</span>
+                  <span class="proj-year">2026 · UTeM Workshop II</span>
+                </div>
+                <h2>EcoTech Asset Lifecycle &amp; Depreciation System</h2>
+                <p class="proj-desc">
+                  Engineered Module 3 of a Python Flask and MySQL sustainability platform to model hardware depreciation curves, flag repair-versus-replace thresholds, and log salvaged components.
+                </p>
+                <div class="proj-tags">
+                  <span class="proj-tag">Python Flask</span>
+                  <span class="proj-tag">MySQL</span>
+                  <span class="proj-tag">Jinja2</span>
+                  <span class="proj-tag">Lifecycle Analytics</span>
+                </div>
+                <div class="proj-footer">
+                  <span class="proj-action">Quick Inspect ↗</span>
+                  <a href="project-ecotech.html" class="case-study-pill">Full Case Study →</a>
+                </div>
+              </div>
+
+              <!-- Animated EcoTech Ledger Micro-Visual -->
+              <div class="proj-stage" aria-hidden="true">
+                <div class="ledger-head">
+                  <span>MODULE 3 // ASSET LEDGER</span>
+                  <span>LIVE THRESHOLD</span>
+                </div>
+                <div class="ledger-row">
+                  <strong>ECO-LAP-001</strong>
+                  <span>Repair Ratio 28%</span>
+                  <span class="status-chip st-ok">REPAIR</span>
+                </div>
+                <div class="ledger-row">
+                  <strong>ECO-LAP-002</strong>
+                  <span>Age 46 mo · High Risk</span>
+                  <span class="status-chip st-warn">EVALUATE</span>
+                </div>
+                <div class="ledger-row">
+                  <strong>ECO-SRV-004</strong>
+                  <span>EOL · Parts Queue</span>
+                  <span class="status-chip st-blue">SALVAGE</span>
+                </div>
+                <div class="dep-bar-wrap">
+                  <div class="dep-bar-fill"></div>
+                </div>
+              </div>
+
+              <span class="list-arrow">Inspect ↗</span>
+            </article>
+
+            <!-- Project 2: AI Squat Detection -->
+            <article class="project-card" data-cat="web-ai" data-project="squat" data-reveal data-delay="1">
+              <!-- Animated Side-View Pose SVG Micro-Visual -->
+              <div class="proj-stage" aria-hidden="true">
+                <div class="pose-stage">
+                  <svg class="pose-svg" viewBox="0 0 100 120">
+                    <!-- Side-profile squat stick figure -->
+                    <circle cx="52" cy="18" r="8" class="pose-joint" />
+                    <line x1="52" y1="26" x2="36" y2="60" class="pose-bone" />
+                    <line x1="36" y1="60" x2="66" y2="78" class="pose-bone" />
+                    <line x1="66" y1="78" x2="54" y2="110" class="pose-bone" />
+                    <path d="M 46 66 A 14 14 0 0 1 42 50" class="pose-angle-arc" />
+                    <circle cx="36" cy="60" r="4.5" class="pose-joint" />
+                    <circle cx="66" cy="78" r="4.5" class="pose-joint" />
+                  </svg>
+                  <div>
+                    <div class="conf-row">
+                      <div class="conf-label"><span>Proper Depth</span><span>92%</span></div>
+                      <div class="conf-track"><div class="conf-fill good" style="width: 82%;"></div></div>
+                    </div>
+                    <div class="conf-row">
+                      <div class="conf-label"><span>Shallow Hip</span><span>5%</span></div>
+                      <div class="conf-track"><div class="conf-fill warn" style="width: 24%; background: #94a3b8;"></div></div>
+                    </div>
+                    <div class="conf-row">
+                      <div class="conf-label"><span>Forward Lean</span><span>3%</span></div>
+                      <div class="conf-track"><div class="conf-fill warn" style="width: 18%; background: #cbd5e1;"></div></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <div class="proj-top-row">
+                  <span class="proj-cat">AI · POSE VISION</span>
+                  <span class="proj-year">Jun 2026</span>
+                </div>
+                <h2>AI Squat Form Detection Web App</h2>
+                <p class="proj-desc">
+                  Browser-based computer vision tool using Google Teachable Machine to evaluate side-profile squats and flag incomplete hip descent or excessive forward lean.
+                </p>
+                <div class="proj-tags">
+                  <span class="proj-tag">Teachable Machine</span>
+                  <span class="proj-tag">Pose Recognition</span>
+                  <span class="proj-tag">Web App</span>
+                </div>
+              </div>
+
+              <div class="proj-footer">
+                <span style="color: var(--text-muted);">Side-View Posture AI</span>
+                <span class="proj-action">Inspect Build ↗</span>
+              </div>
+              <span class="list-arrow">Inspect ↗</span>
+            </article>
+
+            <!-- Project 3: UATS C++ & MySQL -->
+            <article class="project-card" data-cat="cpp-sql" data-project="uats" data-reveal data-delay="2">
+              <!-- Live Console Micro-Visual -->
+              <div class="proj-stage" aria-hidden="true">
+                <div class="code-window">
+                  <div class="code-line"><span class="code-num">01</span><span><span class="code-accent">MYSQL*</span> conn = db.connect("uats_db");</span></div>
+                  <div class="code-line"><span class="code-num">02</span><span>SELECT asset_id, valuation FROM portfolio;</span></div>
+                  <div class="code-line"><span class="code-num">03</span><span><span class="code-accent">[OK]</span> Synced 42 records · Report exported<span class="cursor-blink"></span></span></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="proj-top-row">
+                  <span class="proj-cat">C++ &amp; MYSQL</span>
+                  <span class="proj-year">Jun 2026</span>
+                </div>
+                <h2>UATS Portfolio &amp; Asset Tracker</h2>
+                <p class="proj-desc">
+                  Database-integrated C++ management application supporting asset registration, transaction logging, and structured reporting against a live MySQL backend.
+                </p>
+                <div class="proj-tags">
+                  <span class="proj-tag">C++</span>
+                  <span class="proj-tag">MySQL</span>
+                  <span class="proj-tag">CRUD &amp; Reports</span>
+                </div>
+              </div>
+
+              <div class="proj-footer">
+                <span style="color: var(--text-muted);">Software Dev Workshop</span>
+                <span class="proj-action">Inspect Build ↗</span>
+              </div>
+              <span class="list-arrow">Inspect ↗</span>
+            </article>
+
+            <!-- Project 4: Employee Sentinel Search -->
+            <article class="project-card" data-cat="cpp-sql" data-project="sentinel" data-reveal data-delay="1">
+              <!-- Animated Benchmark Bars Micro-Visual -->
+              <div class="proj-stage" aria-hidden="true">
+                <div class="bench-stack">
+                  <div>
+                    <div class="conf-label"><span>Standard Linear Search</span><span>2 checks/iter</span></div>
+                    <div class="bench-bar bench-std">Bounds + Match Check</div>
+                  </div>
+                  <div>
+                    <div class="conf-label"><span style="color: var(--accent); font-weight: 600;">Sentinel Search</span><span>1 check/iter</span></div>
+                    <div class="bench-bar bench-sen">Optimized Termination</div>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <div class="proj-top-row">
+                  <span class="proj-cat">C++ ALGORITHMS</span>
+                  <span class="proj-year">Jan 2026</span>
+                </div>
+                <h2>Employee Management &amp; Sentinel Search</h2>
+                <p class="proj-desc">
+                  Algorithm analysis build comparing Linear Search against Sentinel Search alongside record sorting and payroll/tenure reporting modules.
+                </p>
+                <div class="proj-tags">
+                  <span class="proj-tag">C++</span>
+                  <span class="proj-tag">Sentinel Search</span>
+                  <span class="proj-tag">Sorting</span>
+                </div>
+              </div>
+
+              <div class="proj-footer">
+                <span style="color: var(--text-muted);">Algorithm Analysis</span>
+                <span class="proj-action">Inspect Build ↗</span>
+              </div>
+              <span class="list-arrow">Inspect ↗</span>
+            </article>
+
+            <!-- Project 5: AI Document Q&A App (RAG) -->
+<article class="project-card" data-cat="web-ai" data-project="rag" data-reveal>
+  <div class="proj-stage">
+    <div style="display:flex;align-items:center;justify-content:center;gap:8px;font-family:var(--font-mono);font-size:0.72rem;">
+      <span style="padding:6px 10px;border-radius:8px;background:var(--bg-surface);border:1px solid var(--hairline);color:var(--text-secondary);">Docs</span>
+      <span style="color:var(--accent);font-weight:700;">→</span>
+      <span style="padding:6px 10px;border-radius:8px;background:var(--accent-tint);border:1px solid var(--accent-border);color:var(--accent);font-weight:600;">Retrieve</span>
+      <span style="color:var(--accent);font-weight:700;">→</span>
+      <span style="padding:6px 10px;border-radius:8px;background:var(--text-primary);color:#ffffff;font-weight:600;">AI Answer</span>
+    </div>
+  </div>
+
+  <div>
+    <div class="proj-top-row">
+      <span class="proj-cat">AI · RAG APP</span>
+      <span class="proj-year">2026</span>
+    </div>
+    <h3>AI Document Q&amp;A App (RAG)</h3>
+    <p class="proj-desc">
+      A Python web app powered by the Gemini API that pulls relevant info from uploaded documents first so answers stay grounded in real sources.
+    </p>
+    <div class="proj-tags">
+      <span class="proj-tag">Python</span>
+      <span class="proj-tag">Gemini API</span>
+      <span class="proj-tag">RAG</span>
+      <span class="proj-tag">Vercel</span>
+    </div>
+  </div>
+
+  <div class="proj-footer">
+    <span class="proj-action">Inspect details ↗</span>
+  </div>
+  <span class="list-arrow">Inspect ↗</span>
+</article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating Cursor Preview (Active in Index List View) -->
+    <div class="hover-float" id="hoverFloat" aria-hidden="true">
+      <div class="hover-float-meta" id="hoverFloatMeta"></div>
+      <h4 id="hoverFloatTitle"></h4>
+      <p id="hoverFloatDesc"></p>
+    </div>
+
+    <!-- Glassmorphic Slide-Over Inspector Drawer -->
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <aside class="inspector-drawer" id="projectDrawer" role="dialog" aria-modal="true" aria-label="Project Inspector">
+      <div class="inspector-header">
+        <span class="proj-cat" id="drawerCategory">PROJECT</span>
+        <button class="inspector-close" id="drawerClose" type="button">Close (ESC)</button>
+      </div>
+
+      <div class="inspector-body">
+        <div>
+          <div class="proj-year" id="drawerYear" style="margin-bottom: 6px;"></div>
+          <h2 id="drawerTitle"></h2>
+        </div>
+
+        <div class="inspector-visual" id="drawerVisual"></div>
+
+        <div>
+          <div class="inspector-section-title">Overview</div>
+          <p id="drawerSummary" style="font-size: 0.92rem; color: var(--text-secondary);"></p>
+        </div>
+
+        <div>
+          <div class="inspector-section-title">Key Engineering Highlights</div>
+          <ul class="drawer-bullets" id="drawerBullets"></ul>
+        </div>
+
+        <div class="takeaway-strip">
+          <strong>What I Learned</strong>
+          <span id="drawerTakeaway"></span>
+        </div>
+
+        <div>
+          <div class="inspector-section-title">Stack &amp; Tools</div>
+          <div class="proj-tags" id="drawerStack" style="margin-bottom: 0;"></div>
+        </div>
+      </div>
+
+      <div class="inspector-footer" id="drawerActions"></div>
+    </aside>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container footer-inner">
+        <span>© 2026 Muhammad Azim bin Ismail · UTeM Software Engineering</span>
+        <a href="project-ecotech.html" class="replay-link">Next Page: EcoTech Case Study →</a>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/projects.js"></script>
+  </body>
+</html>

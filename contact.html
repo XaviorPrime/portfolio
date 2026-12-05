@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact &amp; Resume — Muhammad Azim</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/contact.css" />
+    <link
+  rel="icon"
+  type="image/svg+xml"
+  href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111113'/%3E%3Ccircle cx='23' cy='9' r='3.5' fill='%232563eb'/%3E%3Ctext x='8' y='23' font-family='sans-serif' font-weight='700' font-size='17' fill='%23ffffff'%3EA%3C/text%3E%3C/svg%3E"
+/>
+  </head>
+  <body>
+
+    <!-- Shared Spatial 6-Page Switcher -->
+    <div class="spatial-overlay is-hidden" id="spatialOverlay" role="dialog" aria-modal="true" aria-label="Portfolio Pages Overview">
+      <div class="spatial-header">
+        <span>AZIM.DEV // 6-PAGE PORTFOLIO MAP</span>
+        <button class="skip-intro-btn" id="skipIntro" type="button">Close (ESC)</button>
+      </div>
+      <div class="spatial-stage" id="spatialStage">
+        <div class="mini-page" data-href="index.html">
+          <div class="mini-page-top"><span>01 / HOME</span><span>index.html</span></div>
+          <div class="mini-wireframe"><div class="wf-bar accent"></div><div class="wf-bar title"></div><div class="wf-grid-2"><div class="wf-block"></div><div class="wf-block"></div></div></div>
+        </div>
+        <div class="mini-page" data-href="about.html">
+          <div class="mini-page-top"><span>02 / ABOUT</span><span>about.html</span></div>
+          <div class="mini-wireframe"><div class="wf-bar accent"></div><div class="wf-grid-2"><div class="wf-block" style="height:44px;"></div><div class="wf-block" style="height:44px;"></div></div></div>
+        </div>
+        <div class="mini-page" data-href="academics.html">
+          <div class="mini-page-top"><span>03 / ACADEMICS</span><span>academics.html</span></div>
+          <div class="mini-wireframe"><div class="wf-bar accent"></div><div class="wf-bar" style="width:85%;"></div><div class="wf-bar" style="width:70%;"></div></div>
+        </div>
+        <div class="mini-page" data-href="projects.html">
+          <div class="mini-page-top"><span>04 / PROJECTS</span><span>projects.html</span></div>
+          <div class="mini-wireframe"><div class="wf-bar accent"></div><div class="wf-grid-2"><div class="wf-block" style="height:36px;"></div><div class="wf-block" style="height:36px;"></div></div></div>
+        </div>
+        <div class="mini-page" data-href="project-ecotech.html">
+          <div class="mini-page-top"><span>05 / ECOTECH</span><span>project-ecotech.html</span></div>
+          <div class="mini-wireframe"><div class="wf-bar accent"></div><div class="wf-bar title"></div><div class="wf-block" style="height:28px;"></div></div>
+        </div>
+        <div class="mini-page is-targeted" data-href="contact.html">
+          <div class="mini-page-top"><span>06 / CONTACT</span><span>contact.html</span></div>
+          <div class="mini-wireframe"><div class="wf-bar accent"></div><div class="wf-bar" style="width:65%;"></div><div class="wf-block" style="height:30px;"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll Progress Line -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Persistent Glass Navbar -->
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a href="index.html" class="brand">
+          <span class="brand-dot"></span>
+          <span>azim.dev</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="academics.html">Academics</a>
+          <a href="projects.html">Projects</a>
+          <a href="project-ecotech.html">Case Study</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+
+        <button class="cmd-trigger" id="openOverview" type="button">
+          <span>All Pages</span>
+          <span>Ctrl K</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- Page Hero -->
+      <section class="page-hero">
+        <div class="container" data-reveal>
+          <div class="breadcrumb">
+            <a href="index.html">Home</a>
+            <span>/</span>
+            <span style="color: var(--text-primary);">Contact &amp; Resume</span>
+          </div>
+          <h1 class="page-title" style="max-width: 22ch;">
+            Let’s build something <span>worth shipping</span>.
+          </h1>
+          <p class="page-lead">
+            Open to software engineering collaborations, internship inquiries, and technical discussions. Click my credential pass to flip it, copy my direct channels, or send a message below.
+          </p>
+        </div>
+      </section>
+
+      <!-- Main Interactive Contact Grid -->
+      <section class="contact-section">
+        <div class="container">
+          <div class="contact-grid">
+            <!-- LEFT COLUMN: 3D Holographic Pass + Direct Channels -->
+            <div class="left-stack" data-reveal>
+              <!-- 3D Prismatic Holographic Developer Pass -->
+              <div class="holo-scene" id="holoScene">
+                <div class="holo-tilt-wrap" id="holoTilt">
+                  <div class="holo-flipper" id="holoFlipper" title="Click to flip credential pass">
+                    <!-- FRONT FACE -->
+                    <div class="holo-face holo-front">
+                      <div class="holo-sheen"></div>
+                      <div class="pass-top">
+                        <span>DEV PASS // 06</span>
+                        <span class="live-clock-pill">
+                          <span class="clock-pulse"></span>
+                          <span id="mytClock">--:--:-- MYT</span>
+                        </span>
+                      </div>
+
+                      <div class="pass-mid">
+                        <div class="pass-chip" aria-hidden="true"></div>
+                        <div class="pass-name">Muhammad Azim bin Ismail</div>
+                        <div class="pass-role">B.Comp.Sc. Software Engineering · UTeM</div>
+                      </div>
+
+                      <div class="pass-bottom">
+                        <span>MELAKA / KEDAH · MY</span>
+                        <span class="flip-cue">Click to Flip ↻</span>
+                      </div>
+                    </div>
+
+                    <!-- BACK FACE (Carbon Contrast Summary) -->
+                    <div class="holo-face holo-back">
+                      <div class="holo-sheen"></div>
+                      <div class="pass-top">
+                        <span>QUICK SPEC SHEET</span>
+                        <span style="color: #93c5fd;">@XaviorPrime</span>
+                      </div>
+
+                      <div class="back-grid">
+                        <div class="back-stat">
+                          <span>Core Stack</span>
+                          <strong>Python · Flask · MySQL · C++</strong>
+                        </div>
+                        <div class="back-stat">
+                          <span>Background</span>
+                          <strong>POLIMAS → UTeM FTMK</strong>
+                        </div>
+                        <div class="back-stat">
+                          <span>Relocation Goal</span>
+                          <strong>Kuala Lumpur (Post-Grad)</strong>
+                        </div>
+                        <div class="back-stat">
+                          <span>Distinction</span>
+                          <strong>2× MY Armwrestling Nationals</strong>
+                        </div>
+                      </div>
+
+                      <div class="pass-bottom">
+                        <span>VERIFIED PORTFOLIO · 2026</span>
+                        <span class="flip-cue">Flip Back ↻</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Direct Channels + Cipher Decode + One-Click Copy -->
+              <div class="channels-card">
+                <div class="channel-row">
+                  <div class="channel-meta">
+                    <span class="channel-label">Direct Email</span>
+                    <!-- Swap both text and data-copy below with your real email before submitting -->
+                    <span class="channel-val" id="emailText" data-scramble data-text="saviorprime36@gmail.com">
+                      saviorprime36@gmail.com
+                    </span>
+                  </div>
+                  <button
+                    class="mini-action-btn"
+                    type="button"
+                    data-copy="saviorprime36@gmail.com"
+                    data-magnetic
+                  >
+                    Copy
+                  </button>
+                </div>
+
+                <div class="channel-row">
+                  <div class="channel-meta">
+                    <span class="channel-label">GitHub Profile</span>
+                    <span class="channel-val" data-scramble data-text="github.com/XaviorPrime">
+                      github.com/XaviorPrime
+                    </span>
+                  </div>
+                  <a
+                    class="mini-action-btn"
+                    href="https://github.com/XaviorPrime"
+                    target="_blank"
+                    rel="noopener"
+                    data-magnetic
+                  >
+                    Open ↗
+                  </a>
+                </div>
+
+                <div class="channel-row">
+                  <div class="channel-meta">
+                    <span class="channel-label">Current Base</span>
+                    <span class="channel-val" data-scramble data-text="Melaka (UTeM) · Kedah, MY">
+                      Melaka (UTeM) · Kedah, MY
+                    </span>
+                  </div>
+                  <span class="pill-blue">UTC +8</span>
+                </div>
+
+                <!-- Interactive Resume Sheet Trigger -->
+                <div class="cv-banner">
+                  <div>
+                    <strong style="font-size: 0.94rem;">Curriculum Vitae (2026)</strong>
+                    <p>Inspect formatted summary or save directly as PDF.</p>
+                  </div>
+                  <button class="cv-btn" id="openCvBtn" type="button" data-magnetic>
+                    Open CV ↗
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- RIGHT COLUMN: Telemetry Dispatch Form -->
+            <div class="dispatch-card" data-reveal data-delay="1">
+              <div class="dispatch-head">
+                <div>
+                  <div class="card-kicker" style="margin-bottom: 2px;">DIRECT DISPATCH</div>
+                  <h2 style="font-size: 1.32rem; letter-spacing: -0.02em;">Send a Message</h2>
+                </div>
+                <span class="route-badge" id="routeBadge">ROUTE: CAREER → MELAKA / KL</span>
+              </div>
+
+              <form id="contactForm" novalidate>
+                <span class="intent-label">1. Select Topic</span>
+                <div class="intent-pills" role="group" aria-label="Inquiry Topic">
+                  <button class="intent-pill active" data-intent="Internship / Role" type="button">
+                    Internship / Role
+                  </button>
+                  <button class="intent-pill" data-intent="Project Collab" type="button">
+                    Project Collab
+                  </button>
+                  <button class="intent-pill" data-intent="HCI Evaluation" type="button">
+                    HCI Evaluation
+                  </button>
+                  <button class="intent-pill" data-intent="General" type="button">
+                    Just Saying Hi
+                  </button>
+                </div>
+
+                <div class="form-row-2">
+                  <div class="field-group">
+                    <div class="field-head">
+                      <label for="senderName">Your Name</label>
+                    </div>
+                    <input
+                      class="field-input"
+                      id="senderName"
+                      type="text"
+                      placeholder="e.g. Dr. Ahmad / Hiring Lead"
+                      required
+                    />
+                    <span class="field-error">Please enter at least 2 characters.</span>
+                  </div>
+
+                  <div class="field-group">
+                    <div class="field-head">
+                      <label for="senderEmail">Email Address</label>
+                    </div>
+                    <input
+                      class="field-input"
+                      id="senderEmail"
+                      type="email"
+                      placeholder="name@company.com"
+                      required
+                    />
+                    <span class="field-error">Please enter a valid email address.</span>
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <div class="field-head">
+                    <label for="senderMsg">Message</label>
+                    <span class="field-hint" id="charCount">0 / 500</span>
+                  </div>
+                  <textarea
+                    class="field-textarea"
+                    id="senderMsg"
+                    maxlength="500"
+                    placeholder="Hi Azim, we're reaching out regarding a software engineering role or internship opportunity..."
+                    required
+                  ></textarea>
+                  <span class="field-error">Please write a short message (at least 8 characters).</span>
+                </div>
+
+                <div class="dispatch-actions">
+                  <span class="response-sla">Typical reply: &lt; 24 hrs (MYT)</span>
+                  <button class="submit-magnetic" id="submitBtn" type="submit" data-magnetic>
+                    <span>Dispatch Message</span>
+                    <span>→</span>
+                  </button>
+                </div>
+              </form>
+
+              <!-- Confirmed Packet Receipt View -->
+              <div class="receipt-view" id="receiptView" aria-live="polite">
+                <div class="receipt-check">✓</div>
+                <h3 style="font-size: 1.32rem; margin-bottom: 6px;">Message Validated &amp; Queued</h3>
+                <p style="font-size: 0.9rem; color: var(--text-secondary);">
+                  Your inquiry passed client-side validation cleanly. Click below to hand it straight into your default mail app, or reset to send another note.
+                </p>
+
+                <div class="receipt-box">
+                  <div class="receipt-row">
+                    <span>PACKET ID</span>
+                    <strong id="recPacket">AZM-00000</strong>
+                  </div>
+                  <div class="receipt-row">
+                    <span>ROUTED TOPIC</span>
+                    <strong id="recIntent">Internship / Role</strong>
+                  </div>
+                  <div class="receipt-row">
+                    <span>FROM</span>
+                    <strong id="recSender">Visitor</strong>
+                  </div>
+                </div>
+
+                <div class="btn-row">
+                  <a class="btn btn-primary" id="mailtoLaunch" href="#">Open in Mail App ↗</a>
+                  <button class="btn btn-secondary" id="resetFormBtn" type="button">Send Another</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating Toast Notification -->
+    <div class="toast-pill" id="toastPill" role="status" aria-live="polite">
+      <span class="toast-dot"></span>
+      <span id="toastMsg">Copied to clipboard</span>
+    </div>
+
+    <!-- Interactive Printable CV Sheet Modal -->
+    <div class="cv-backdrop" id="cvModal" role="dialog" aria-modal="true" aria-label="Curriculum Vitae">
+      <div class="cv-sheet">
+        <div class="cv-toolbar">
+          <span style="font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-secondary);">
+            MUHAMMAD_AZIM_CV_2026.PDF
+          </span>
+          <div style="display: flex; gap: 8px;">
+            <button class="mini-action-btn" id="printCvBtn" type="button">Print / Save PDF</button>
+            <button class="mini-action-btn" id="closeCvBtn" type="button">Close (ESC)</button>
+          </div>
+        </div>
+
+        <div class="cv-body">
+          <div class="cv-head-block">
+            <div>
+              <h2 style="font-size: 1.45rem; letter-spacing: -0.02em;">Muhammad Azim bin Ismail</h2>
+              <p style="font-size: 0.88rem; color: var(--text-secondary);">
+                Software Engineering Undergraduate · Universiti Teknikal Malaysia Melaka (UTeM)
+              </p>
+            </div>
+            <div style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-secondary); text-align: right;">
+              <div>Melaka / Kedah, Malaysia</div>
+              <div>github.com/XaviorPrime</div>
+            </div>
+          </div>
+
+          <div>
+            <div class="cv-sec-title">Education</div>
+            <div class="cv-entry">
+              <strong>B.Comp.Sc. (Software Engineering) — UTeM (FTMK)</strong>
+              <span>2025 — Present</span>
+            </div>
+            <div class="cv-entry">
+              <strong>Diploma in Information Technology — POLIMAS</strong>
+              <span>2022 — 2025</span>
+            </div>
+            <div class="cv-entry">
+              <strong>IT Industrial Training — Malaysian NPK Fertilizer Sdn Bhd</strong>
+              <span>Jan — May 2025</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="cv-sec-title">Key Engineering Projects</div>
+            <ul class="drawer-bullets">
+              <li><strong>EcoTech Hardware Lifecycle System (Python Flask, MySQL):</strong> Engineered Module 3 repair-vs-replace evaluation, plain-English UX safeguards, and spare-part salvage tracking.</li>
+              <li><strong>AI Squat Form Detection Web App (Google Teachable Machine):</strong> Real-time side-profile pose classification detecting shallow depth and forward lean errors.</li>
+              <li><strong>UATS Asset Tracker &amp; Sentinel Search Tool (C++, MySQL):</strong> Database-backed asset reporting and algorithm efficiency benchmarking.</li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="cv-sec-title">Technical Stack &amp; Honors</div>
+            <div class="mini-chips" style="margin-top: 4px;">
+              <span class="mini-chip">Python · Flask</span>
+              <span class="mini-chip">MySQL</span>
+              <span class="mini-chip">C++</span>
+              <span class="mini-chip">HTML5 · CSS3 · JS</span>
+              <span class="mini-chip">Git &amp; GitHub</span>
+              <span class="mini-chip">2× MY Armwrestling Nationals Medalist (2nd &amp; 3rd)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container footer-inner">
+        <span>© 2026 Muhammad Azim bin Ismail · UTeM Software Engineering</span>
+        <a href="index.html" class="replay-link">Back to Home Overview ↑</a>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/contact.js"></script>
+  </body>
+</html>

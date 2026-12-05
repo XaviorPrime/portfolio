@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EcoTech Case Study — Muhammad Azim</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/case-study.css" />
+    <link
+  rel="icon"
+  type="image/svg+xml"
+  href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111113'/%3E%3Ccircle cx='23' cy='9' r='3.5' fill='%232563eb'/%3E%3Ctext x='8' y='23' font-family='sans-serif' font-weight='700' font-size='17' fill='%23ffffff'%3EA%3C/text%3E%3C/svg%3E"
+/>
+  </head>
+  <body>
+    <!-- Shared Spatial 6-Page Switcher -->
+    <div class="spatial-overlay is-hidden" id="spatialOverlay" role="dialog" aria-modal="true" aria-label="Portfolio Pages Overview">
+      <div class="spatial-header">
+        <span>AZIM.DEV // 6-PAGE PORTFOLIO MAP</span>
+        <button class="skip-intro-btn" id="skipIntro" type="button">Close (ESC)</button>
+      </div>
+      <div class="spatial-stage" id="spatialStage">
+        <div class="mini-page" data-href="index.html">
+          <div class="mini-page-top"><span>01 / HOME</span><span>index.html</span></div>
+          <div class="mini-wireframe"><div class="wf-bar accent"></div><div class="wf-bar title"></div><div class="wf-grid-2"><div class="wf-block"></div><div class="wf-block"></div></div></div>
+        </div>
+        <div class="mini-page" data-href="about.html">
+          <div class="mini-page-top"><span>02 / ABOUT</span><span>about.html</span></div>
+          <div class="mini-wireframe"><div class="wf-bar accent"></div><div class="wf-grid-2"><div class="wf-block" style="height:44px;"></div><div class="wf-block" style="height:44px;"></div></div></div>
+        </div>
+        <div class="mini-page" data-href="academics.html">
+          <div class="mini-page-top"><span>03 / ACADEMICS</span><span>academics.html</span></div>
+          <div class="mini-wireframe"><div class="wf-bar accent"></div><div class="wf-bar" style="width:85%;"></div><div class="wf-bar" style="width:70%;"></div></div>
+        </div>
+        <div class="mini-page" data-href="projects.html">
+          <div class="mini-page-top"><span>04 / PROJECTS</span><span>projects.html</span></div>
+          <div class="mini-wireframe"><div class="wf-bar accent"></div><div class="wf-grid-2"><div class="wf-block" style="height:36px;"></div><div class="wf-block" style="height:36px;"></div></div></div>
+        </div>
+        <div class="mini-page is-targeted" data-href="project-ecotech.html">
+          <div class="mini-page-top"><span>05 / ECOTECH</span><span>project-ecotech.html</span></div>
+          <div class="mini-wireframe"><div class="wf-bar accent"></div><div class="wf-bar title"></div><div class="wf-block" style="height:28px;"></div></div>
+        </div>
+        <div class="mini-page" data-href="contact.html">
+          <div class="mini-page-top"><span>06 / CONTACT</span><span>contact.html</span></div>
+          <div class="mini-wireframe"><div class="wf-bar accent"></div><div class="wf-bar" style="width:65%;"></div><div class="wf-block" style="height:30px;"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll Progress Line -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Persistent Glass Navbar -->
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a href="index.html" class="brand">
+          <span class="brand-dot"></span>
+          <span>azim.dev</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary Navigation">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="academics.html">Academics</a>
+          <a href="projects.html">Projects</a>
+          <a href="project-ecotech.html">Case Study</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+
+        <button class="cmd-trigger" id="openOverview" type="button">
+          <span>All Pages</span>
+          <span>Ctrl K</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- Case Study Hero -->
+      <section class="page-hero">
+        <div class="container" data-reveal>
+          <div class="breadcrumb">
+            <a href="index.html">Home</a>
+            <span>/</span>
+            <a href="projects.html">Projects</a>
+            <span>/</span>
+            <span style="color: var(--text-primary);">EcoTech Case Study</span>
+          </div>
+
+          <h1 class="page-title" style="max-width: 22ch;">
+            EcoTech: Hardware <span>Lifecycle</span> &amp; Repair Engine.
+          </h1>
+          <p class="page-lead">
+            A Python Flask and MySQL sustainability platform built for UTeM Workshop II—helping small businesses reduce e-waste by checking what aging hardware is still worth, weighing repair quotes fairly, and recovering reusable parts.
+          </p>
+
+          <!-- Clean Metadata Strip -->
+          <div class="cs-meta-strip">
+            <div class="cs-meta-item">
+              <span class="cs-meta-label">My Ownership</span>
+              <span class="cs-meta-val">Module 3 · Evaluation &amp; Repair</span>
+            </div>
+            <div class="cs-meta-item">
+              <span class="cs-meta-label">Team &amp; Course</span>
+              <span class="cs-meta-val">4-Person Team · Workshop II</span>
+            </div>
+            <div class="cs-meta-item">
+              <span class="cs-meta-label">Core Stack</span>
+              <span class="cs-meta-val">Python Flask · MySQL · Jinja2</span>
+            </div>
+            <div class="cs-meta-item">
+              <span class="cs-meta-label">Alignment</span>
+              <span class="cs-meta-val">SME 4.0 &amp; Green Transition</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 1: Browser-Framed Multimedia Showcase -->
+      <section class="section-block" style="padding-top: 10px;">
+        <div class="container" data-reveal>
+          <div class="media-shell">
+            <div class="browser-chrome">
+              <div class="chrome-dots" aria-hidden="true">
+                <span class="chrome-dot"></span>
+                <span class="chrome-dot"></span>
+                <span class="chrome-dot"></span>
+              </div>
+              <div class="chrome-url" id="chromeUrl">localhost:5000/module3/demo</div>
+              <div class="media-tabs" role="tablist" aria-label="Case Study Media">
+                <button class="media-tab-btn active" data-media="panel-video" type="button">Demo Video</button>
+                <button class="media-tab-btn" data-media="panel-ledger" type="button">Dashboard UI</button>
+                <button class="media-tab-btn" data-media="panel-schema" type="button">MySQL Schema</button>
+              </div>
+            </div>
+
+            <div class="media-viewport">
+              <!-- Tab 1: Screen-Recorded Video Slot (Fixed fallback on <source>) -->
+              <div class="media-panel active" id="panel-video">
+                <video controls preload="metadata" poster="assets/img/ecotech-ledger.png">
+                  <source
+                    src="assets/video/ecotech-demo.mp4"
+                    type="video/mp4"
+                    onerror="var v=this.parentElement; v.style.display='none'; v.nextElementSibling.style.display='flex';"
+                  />
+                </video>
+                <div class="media-fallback" style="display: none;">
+                  <div class="play-badge">▶</div>
+                  <strong>Module 3 Walkthrough Video Slot</strong>
+                  <p style="font-size: 0.88rem; color: var(--text-secondary); max-width: 46ch;">
+                    Record a quick 15-second clip with <code>Win + Shift + R</code> and save it as <code>assets/video/ecotech-demo.mp4</code> to play it here automatically.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Tab 2: Dashboard Screenshot Slot (.png matches Windows Snipping Tool default) -->
+              <div class="media-panel" id="panel-ledger">
+                <img
+                  src="assets/img/ecotech-ledger.png"
+                  alt="EcoTech Module 3 Evaluation Dashboard Interface"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                />
+                <div class="media-fallback" style="display: none;">
+                  <div class="play-badge" style="font-size: 0.9rem; font-family: var(--font-mono);">UI</div>
+                  <strong>Dashboard Screenshot Slot</strong>
+                  <p style="font-size: 0.88rem; color: var(--text-secondary); max-width: 46ch;">
+                    Capture your Module 3 screen with <code>Win + Shift + S</code> and save it as <code>assets/img/ecotech-ledger.png</code> to display it here automatically.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Tab 3: Live Relational Schema Blueprint -->
+              <div class="media-panel" id="panel-schema">
+                <div class="schema-stage">
+                  <div class="schema-table">
+                    <div class="schema-head"><span>asset</span><span>CORE</span></div>
+                    <div class="schema-row"><span><span class="key-pk">PK</span> AssetID</span><span>INT</span></div>
+                    <div class="schema-row"><span>PurchaseCost</span><span>DECIMAL</span></div>
+                    <div class="schema-row"><span>PurchaseDate</span><span>DATE</span></div>
+                    <div class="schema-row"><span>UsefulLifeMo</span><span>INT</span></div>
+                    <div class="schema-row"><span>Status</span><span>ENUM</span></div>
+                  </div>
+
+                  <div class="schema-table">
+                    <div class="schema-head accent-head"><span>repair_estimate</span><span>MODULE 3</span></div>
+                    <div class="schema-row"><span><span class="key-pk">PK</span> EstimateID</span><span>INT</span></div>
+                    <div class="schema-row"><span><span class="key-fk">FK</span> AssetID</span><span>INT</span></div>
+                    <div class="schema-row"><span>EstimatedCost</span><span>DECIMAL</span></div>
+                    <div class="schema-row"><span>CurrentValue</span><span>DECIMAL</span></div>
+                    <div class="schema-row"><span>Recommendation</span><span>VARCHAR</span></div>
+                  </div>
+
+                  <div class="schema-table">
+                    <div class="schema-head"><span>spare_part</span><span>SALVAGE</span></div>
+                    <div class="schema-row"><span><span class="key-pk">PK</span> PartID</span><span>INT</span></div>
+                    <div class="schema-row"><span><span class="key-fk">FK</span> SourceAssetID</span><span>INT</span></div>
+                    <div class="schema-row"><span>SpecKey</span><span>VARCHAR</span></div>
+                    <div class="schema-row"><span>ConditionGrade</span><span>ENUM</span></div>
+                    <div class="schema-row"><span>ReuseStatus</span><span>VARCHAR</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Interactive Live Module 3 Evaluator -->
+      <section class="section-block">
+        <div class="container">
+          <div class="sim-shell" data-reveal>
+            <div class="sim-top">
+              <div>
+                <div class="card-kicker" style="margin-bottom: 6px;">INTERACTIVE DEMO · TRY MY MODULE 3 LOGIC</div>
+                <h2 style="font-size: 1.5rem; letter-spacing: -0.025em;">Live Repair-vs-Replace Evaluator</h2>
+              </div>
+
+              <div class="preset-row" aria-label="Hardware Presets">
+                <button class="preset-btn active" data-preset="laptop" type="button">Office Laptop</button>
+                <button class="preset-btn" data-preset="workstation" type="button">CAD Workstation</button>
+                <button class="preset-btn" data-preset="server" type="button">Aging Rack Server</button>
+              </div>
+            </div>
+
+            <div class="sim-grid">
+              <!-- Interactive Sliders -->
+              <div class="sim-controls">
+                <div class="slider-group">
+                  <div class="slider-head">
+                    <label class="slider-label" for="simPrice">Original Purchase Price</label>
+                    <span class="slider-val" id="valPrice">RM 4,200</span>
+                  </div>
+                  <input class="sim-range" id="simPrice" type="range" min="1500" max="20000" step="100" value="4200" />
+                  <div class="slider-bounds"><span>RM 1,500</span><span>RM 20,000</span></div>
+                </div>
+
+                <div class="slider-group">
+                  <div class="slider-head">
+                    <label class="slider-label" for="simAge">Current Hardware Age</label>
+                    <span class="slider-val" id="valAge">30 mo (2.5 yrs)</span>
+                  </div>
+                  <input class="sim-range" id="simAge" type="range" min="1" max="84" step="1" value="30" />
+                  <div class="slider-bounds"><span>1 month</span><span>84 months</span></div>
+                </div>
+
+                <div class="slider-group">
+                  <div class="slider-head">
+                    <label class="slider-label" for="simLife">Expected Useful Lifespan</label>
+                    <span class="slider-val" id="valLife">48 mo (4.0 yrs)</span>
+                  </div>
+                  <input class="sim-range" id="simLife" type="range" min="24" max="72" step="6" value="48" />
+                  <div class="slider-bounds"><span>2 years</span><span>6 years</span></div>
+                </div>
+
+                <div class="slider-group">
+                  <div class="slider-head">
+                    <label class="slider-label" for="simRepair">Estimated Repair Cost</label>
+                    <span class="slider-val" id="valRepair">RM 600</span>
+                  </div>
+                  <input class="sim-range" id="simRepair" type="range" min="100" max="6000" step="50" value="600" />
+                  <div class="slider-bounds"><span>RM 100</span><span>RM 6,000</span></div>
+                </div>
+              </div>
+
+              <!-- Real-Time Decision Output + SVG Chart -->
+              <div class="sim-output">
+                <div class="verdict-banner is-repair" id="verdictBanner">
+                  <div class="verdict-top">
+                    <span class="verdict-pill" id="verdictPill">WORTH REPAIRING</span>
+                    <span class="verdict-rcr" id="verdictShareLabel">Repair is 32.7% of current value</span>
+                  </div>
+                  <p class="verdict-text" id="verdictText"></p>
+                </div>
+
+                <div class="metrics-row">
+                  <div class="metric-box">
+                    <span>Estimated Value</span>
+                    <strong id="outValue">RM 1,838</strong>
+                  </div>
+                  <div class="metric-box">
+                    <span>Scrap Value (10%)</span>
+                    <strong id="outScrap">RM 420</strong>
+                  </div>
+                  <div class="metric-box">
+                    <span>Repair vs. Value</span>
+                    <strong id="outShare">32.7%</strong>
+                  </div>
+                </div>
+
+                <!-- Dynamic SVG Value Drop Chart -->
+                <div class="chart-card">
+                  <div class="chart-head">
+                    <span>ESTIMATED VALUE OVER TIME (RM vs. MONTHS)</span>
+                    <span>BLUE DOT = CURRENT AGE</span>
+                  </div>
+                  <svg class="dep-svg" viewBox="0 0 400 130" aria-label="Hardware Value Over Time Chart">
+                    <defs>
+                      <linearGradient id="depGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#2563eb" stop-opacity="0.22" />
+                        <stop offset="100%" stop-color="#2563eb" stop-opacity="0.01" />
+                      </linearGradient>
+                    </defs>
+                    <line x1="16" y1="14" x2="384" y2="14" stroke="#e4e4e7" stroke-dasharray="3 3" />
+                    <line x1="16" y1="64" x2="384" y2="64" stroke="#e4e4e7" stroke-dasharray="3 3" />
+                    <line x1="16" y1="114" x2="384" y2="114" stroke="#d4d4d8" />
+
+                    <path id="depAreaPath" d="" fill="url(#depGrad)" />
+                    <path id="depCurvePath" d="" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" />
+                    <line id="depCrosshair" x1="160" y1="50" x2="160" y2="114" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4 3" />
+                    <circle id="depCurrentDot" cx="160" cy="50" r="6" fill="#2563eb" stroke="#ffffff" stroke-width="2.5" />
+                  </svg>
+                </div>
+
+                <div class="salvage-row" id="salvageChips"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Interactive HCI Before / After UX Safeguards -->
+      <section class="section-block" style="padding-top: 8px;">
+        <div class="container" data-reveal>
+          <div class="hci-compare-card">
+            <div class="hci-toggle-bar">
+              <div>
+                <div class="card-kicker" style="margin-bottom: 4px;">HCI DESIGN DECISION</div>
+                <h2 style="font-size: 1.4rem; letter-spacing: -0.02em;">Plain-English Labels &amp; Error Prevention</h2>
+              </div>
+
+              <div class="order-toggle" role="group" aria-label="Compare UI Iteration">
+                <button class="order-btn" data-ux-mode="before" type="button">Early Draft</button>
+                <button class="order-btn active" data-ux-mode="after" type="button">Final UX Safeguard</button>
+              </div>
+            </div>
+
+            <div class="ux-demo-grid">
+              <div class="ux-mock-panel mode-after" id="uxMockPanel">
+                <div class="ux-mock-row"><strong>Estimated Current Value</strong><span class="ux-mock-code" style="color:var(--text-primary);font-weight:600;">RM 1,680 (40% left)</span></div>
+                <div class="ux-mock-row"><strong>Repair Share of Value</strong><span class="ux-mock-code" style="color:#b91c1c;font-weight:600;">64.3% — Above 60% limit</span></div>
+                <div class="ux-mock-row"><strong>Safeguarded Action</strong><span class="pill-blue">Review &amp; Confirm Retirement →</span></div>
+              </div>
+
+              <div>
+                <h3 id="uxNoteTitle" style="font-size: 1.12rem; margin-bottom: 8px;">
+                  HCI Fix: Plain English &amp; Clear Safeguards
+                </h3>
+                <p id="uxNoteBody" style="font-size: 0.92rem; color: var(--text-secondary);">
+                  Rewrote every label in everyday English with plain percentages and confirmation steps—matching Nielsen’s heuristics for 'Match Between System and Real World' and 'Error Prevention'.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Engineering Context & Personal Takeaway -->
+      <section class="section-block" style="padding-top: 8px; padding-bottom: 84px;">
+        <div class="container">
+          <div class="story-grid">
+            <article class="story-card" data-reveal data-delay="1">
+              <div class="card-kicker">01 / ENGINEERING CHALLENGE</div>
+              <h3>Handling Case-Insensitive Specs &amp; Shared Tables</h3>
+              <p>
+                Integrating Module 3 across a four-person GitHub repository meant our spare-part matcher had to handle inconsistent hardware tags entered by different modules. Making spec-key lookups case-insensitive and isolating Module 3 routes inside Flask Blueprints prevented integration bugs during team merges.
+              </p>
+            </article>
+
+            <article class="story-card" data-reveal data-delay="2">
+              <div class="card-kicker">02 / WHAT I LEARNED</div>
+              <h3>Good Math Means Nothing Without Clear Wording</h3>
+              <p>
+                Accurate cost calculations fall flat if a technician misreads accounting jargon and retires a healthy laptop. Pairing backend SQL precision with everyday English labels and confirmation safeguards showed me how tightly Software Engineering and HCI depend on each other.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container footer-inner">
+        <span>© 2026 Muhammad Azim bin Ismail · UTeM Software Engineering</span>
+        <a href="contact.html" class="replay-link">Final Page: Contact &amp; Resume →</a>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/case-study.js"></script>
+  </body>
+</html>
