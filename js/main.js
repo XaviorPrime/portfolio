@@ -1,6 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   // 1. Highlight active navbar link
-  const currentPage = window.location.pathname.split("/").pop() || "Home";
+  const lastSegment = window.location.pathname.split("/").pop();
+const currentPage = lastSegment && lastSegment.endsWith(".html") ? lastSegment : "index.html";
   document.querySelectorAll(".nav-links a").forEach((link) => {
     if (link.getAttribute("href") === currentPage) {
       link.classList.add("active");
@@ -60,7 +61,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!overlay) return;
     overlay.classList.add("is-hidden");
     document.body.classList.remove("intro-lock");
-    sessionStorage.setItem("azim_light_intro_seen", "true");
+    sessionStorage.setItem("azim_intro_seen", "true");
 
     setTimeout(() => {
       if (stage) {
@@ -135,14 +136,16 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   if (overlay) {
-    const isHomePage = currentPage === "index.html" || currentPage === "";
-    const alreadySeen = sessionStorage.getItem("azim_light_intro_seen") === "true";
+    const isHomePage = currentPage === "index.html" && Boolean(cursor && homeCard);
+const alreadySeen = sessionStorage.getItem("azim_intro_seen") === "true";
 
-    if (isHomePage && !alreadySeen) {
-      playAutoIntro();
-    } else {
-      overlay.classList.add("is-hidden");
-    }
+if (isHomePage && !alreadySeen) {
+  sessionStorage.setItem("azim_intro_seen", "true");
+  playAutoIntro();
+} else if (overlay) {
+  overlay.classList.add("is-hidden");
+  document.body.classList.remove("intro-lock");
+}
 
     overlay.querySelectorAll(".mini-page").forEach((card) => {
       card.addEventListener("click", () => {
