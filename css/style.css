@@ -2090,31 +2090,41 @@ footer {
     display: none !important;
   }
 
-  /* 6. Spatial 6-Page Switcher Modal (Mobile) */
+  /* 6. Spatial 6-Page Intro & Switcher (Mobile — Unzoomed & Clean) */
   .spatial-overlay {
+    display: flex !important;
     flex-direction: column !important;
-    justify-content: flex-start !important;
-    align-items: stretch !important;
-    padding: 20px 16px 36px !important;
-    overflow-y: auto !important;
+    justify-content: center !important;
+    align-items: center !important;
+    padding: 16px !important;
+    overflow: hidden !important;
   }
 
   .spatial-stage {
-    grid-template-columns: 1fr 1fr !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     gap: 10px !important;
     width: 100% !important;
-    transform: none !important;
+    max-width: 360px !important;
+    transform: scale(1) !important;
+    transform-origin: center center !important;
+  }
+
+  /* Gentle pop + fade instead of giant desktop zoom */
+  .spatial-stage.zoom-in {
+    transform: scale(1.06) !important;
+    opacity: 0 !important;
+    transition: transform 0.45s ease, opacity 0.45s ease !important;
   }
 
   .mini-page {
-    padding: 12px !important;
-    min-height: 0 !important;
+    padding: 10px !important;
+    min-height: 84px !important;
     aspect-ratio: auto !important;
+    overflow: hidden !important;
   }
 
-  #ghostCursor,
-  #replayIntroBtn {
-    display: none !important;
+  #ghostCursor {
+    display: block !important;
   }
 
   /* 7. Contact Pass, Banners, Modals & Footer */
