@@ -139,6 +139,8 @@ const currentPage = lastSegment && lastSegment.endsWith(".html") ? lastSegment :
     const isHomePage = currentPage === "index.html" && Boolean(cursor && homeCard);
 const alreadySeen = sessionStorage.getItem("azim_intro_seen") === "true";
 
+const isMobile = window.innerWidth <= 768;
+
 if (isHomePage && !alreadySeen) {
   sessionStorage.setItem("azim_intro_seen", "true");
   playAutoIntro();
